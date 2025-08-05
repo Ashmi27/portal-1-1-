@@ -1,0 +1,50 @@
+<div class="po-container">
+  <h2 class="main-heading">📑 Request For Quotation</h2>
+
+  <div class="search-container">
+    <input type="text" placeholder="Search RFQs..." [(ngModel)]="searchTerm" />
+    <span class="search-icon">🔍</span>
+  </div>
+
+  <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+
+  <table class="po-table" *ngIf="paginatedRFQsData().length > 0">
+    <thead>
+      <tr>
+        <th><i class="fas fa-hashtag"></i> RFQ Number</th>
+        <!-- <th><i class="fas fa-user-tag"></i> Vendor Name</th> -->
+        <th><i class="fas fa-barcode"></i> Product ID</th>
+        <th><i class="fas fa-align-left"></i> Description</th>
+        <th><i class="fas fa-sort-amount-up"></i> Quantity</th>
+        <th><i class="fas fa-map-marker-alt"></i> Location</th>
+        <th><i class="fas fa-calendar-alt"></i> Created On</th>
+        <th><i class="fas fa-user-edit"></i> Created By</th>
+        <th><i class="fas fa-calendar-check"></i> Delivery Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let rfqs of paginatedRFQsData(); let i = index" [class.alt-row]="i % 2 === 1">
+        <td>{{ rfqs.RfqNumber }}</td>
+        <!-- <td>{{ rfqs.VendorName }}</td> -->
+        <td>{{ rfqs.ProductId }}</td>
+        <td>{{ rfqs.ProDescription }}</td>
+        <td>{{ rfqs.Quantity }}</td>
+        <td>{{ rfqs.Location }}</td>
+        <td>{{ rfqs.CreatedOn }}</td>
+        <td>{{ rfqs.CreatedBy }}</td>
+        <td>{{ rfqs.DeliveryDate }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="pagination" *ngIf="filteredRFQsData.length > itemsPerPage">
+    <button (click)="prevPage()" [disabled]="currentPage === 1">⟨ Prev</button>
+    <span>Page {{ currentPage }} of {{ totalPages }}</span>
+    <button (click)="nextPage()" [disabled]="currentPage === totalPages">Next ⟩</button>
+  </div>
+
+    <div class="back-container">
+  <button class="back-btn" (click)="goBack()">← Back</button>
+</div>
+
+</div>

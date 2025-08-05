@@ -1,0 +1,40 @@
+<div class="profile-wrapper">
+  <div class="profile-container">
+    <h2>Vendor Profile</h2>
+    <p class="subtitle">View your registered profile information</p>
+
+    <div *ngIf="!errorMessage; else errorBlock" class="profile-details">
+      <div class="profile-row">
+        <div class="label"><i class="fas fa-id-card"></i> Vendor ID:</div>
+        <div class="value">{{ vendorId }}</div>
+      </div>
+      <div class="profile-row">
+        <div class="label"><i class="fas fa-user"></i> Name:</div>
+        <div class="value">{{ vendorName }}</div>
+      </div>
+      <div class="profile-row">
+        <div class="label"><i class="fas fa-users-cog"></i> Account Group:</div>
+        <div class="value">{{ accountGroup }}</div>
+      </div>
+      <div class="profile-row">
+        <div class="label"><i class="fas fa-flag"></i> Country:</div>
+        <div class="value">{{ countryCode }}</div>
+      </div>
+      <div class="profile-row">
+        <div class="label"><i class="fas fa-city"></i> City:</div>
+        <div class="value">{{ city }}</div>
+      </div>
+      <div class="profile-row">
+        <div class="label"><i class="fas fa-mail-bulk"></i> Postal Code:</div>
+        <div class="value">{{ postalCode }}</div>
+      </div>
+    </div>
+
+    <ng-template #errorBlock>
+      <p class="error-text">{{ errorMessage }}</p>
+    </ng-template>
+  </div>
+    <div class="back-container">
+  <button class="back-btn" (click)="goBack()">← Back</button>
+</div>
+</div>

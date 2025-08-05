@@ -1,0 +1,39 @@
+<!-- <p>dashboard works!</p>
+
+<div class="dashboard-container">
+  <h2>Dashboard</h2>
+  <div class="section-grid">
+    <div class="card" (click)="navigate('rfqs')">
+      <h3>Request for Quotation</h3>
+    </div>
+    <div class="card" (click)="navigate('po')">
+      <h3>Purchase Order</h3>
+    </div>
+    <div class="card" (click)="navigate('gr')">
+      <h3>Goods Receipt</h3>
+    </div>
+  </div>
+</div>
+<router-outlet /> -->
+
+<div class="dashboard-container">
+  <h2 class="dashboard-title">Dashboard</h2>
+  <p class="dashboard-subtitle">Quick access to your vendor operations</p>
+
+  <div class="section-grid">
+    <div class="card" (click)="navigate('rfqs')">
+      <i class="fas fa-file-signature icon"></i>
+      <h3>Request for Quotation</h3>
+    </div>
+    <div class="card" (click)="navigate('po')">
+      <i class="fas fa-shopping-cart icon"></i>
+      <h3>Purchase Order</h3>
+    </div>
+    <div class="card" (click)="navigate('gr')">
+      <i class="fas fa-truck-loading icon"></i>
+      <h3>Goods Receipt</h3>
+    </div>
+  </div>
+
+  <router-outlet></router-outlet>
+</div>

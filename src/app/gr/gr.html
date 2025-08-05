@@ -1,0 +1,50 @@
+<div class="po-container">
+  <h2 class="main-heading">📦 Goods Receipts</h2>
+
+  <div class="search-container">
+    <input type="text" placeholder="Search GR..." [(ngModel)]="searchTerm" />
+    <span class="search-icon">🔍</span>
+  </div>
+
+  <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+
+  <table class="po-table" *ngIf="paginatedGRData().length > 0">
+    <thead>
+      <tr>
+        <!-- <th><i class="fas fa-id-card"></i> Vendor ID</th> -->
+        <th><i class="fas fa-file-invoice"></i> PO Number</th>
+        <th><i class="fas fa-barcode"></i> Product ID</th>
+        <th><i class="fas fa-align-left"></i> Description</th>
+        <th><i class="fas fa-box"></i> Quantity Received</th>
+        <th><i class="fas fa-map-marker-alt"></i> Location</th>
+        <th><i class="fas fa-calendar-check"></i> Posting Date</th>
+        <th><i class="fas fa-clock"></i> Posting Time</th>
+        <th><i class="fas fa-user-check"></i> Received By</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let gr of paginatedGRData(); let i = index" [class.alt-row]="i % 2 === 1">
+        <!-- <td>{{ gr.VendorId }}</td> -->
+        <td>{{ gr.PoNumber }}</td>
+        <td>{{ gr.ProductId }}</td>
+        <td>{{ gr.ProDescription }}</td>
+        <td>{{ gr.QuantityReceived }}</td>
+        <td>{{ gr.Location }}</td>
+        <td>{{ gr.GrPostingDate }}</td>
+        <td>{{ gr.GrPostingTime }}</td>
+        <td>{{ gr.ReceivedBy }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="pagination" *ngIf="filteredGRData.length > itemsPerPage">
+    <button (click)="prevPage()" [disabled]="currentPage === 1">⟨ Prev</button>
+    <span>Page {{ currentPage }} of {{ totalPages }}</span>
+    <button (click)="nextPage()" [disabled]="currentPage === totalPages">Next ⟩</button>
+  </div>
+
+    <div class="back-container">
+  <button class="back-btn" (click)="goBack()">← Back</button>
+</div>
+
+</div>

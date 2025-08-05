@@ -1,0 +1,31 @@
+.rfq-container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.1);
+}
+
+.rfq-card p {
+  font-size: 16px;
+  margin: 8px 0;
+}
+
+.rfq-card {
+  padding: 1rem;
+  background-color: #f4f4f4;
+  border-radius: 10px;
+  line-height: 1.5;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.error-message {
+  color: red;
+  font-weight: bold;
+  text-align: center;
+}

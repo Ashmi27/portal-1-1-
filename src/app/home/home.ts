@@ -1,0 +1,26 @@
+
+import { Component } from '@angular/core';
+import { RouterModule, Router } from '@angular/router';
+
+@Component({
+  selector: 'app-home',
+  standalone: true,
+  imports: [RouterModule],
+  templateUrl: './home.html',
+  styleUrls: ['./home.css']
+})
+export class Home {
+  constructor(private router: Router) {}
+
+  navigateTo(route: string) {
+    this.router.navigate([`/home/${route}`]);
+  }
+
+  goToProfile() {
+    this.router.navigate(['/profile']);
+  }
+
+  logout() {
+    this.router.navigate(['/']);
+  }
+}

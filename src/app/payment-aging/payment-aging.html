@@ -1,0 +1,45 @@
+<div class="po-container">
+  <h2 class="main-heading">💰 Payment & Aging</h2>
+
+  <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+
+  <table *ngIf="paginatedPaymentData().length > 0" class="po-table">
+    <thead>
+      <tr>
+        <th><i class="fas fa-id-badge"></i> Vendor ID</th>
+        <th><i class="fas fa-file-invoice"></i> Invoice Number</th>
+        <th><i class="fas fa-calendar-day"></i> Invoice Date</th>
+        <th><i class="fas fa-calendar-times"></i> Due Date</th>
+        <th><i class="fas fa-rupee-sign"></i> Bill Amount</th>
+        <th><i class="fas fa-coins"></i> Currency</th>
+        <th><i class="fas fa-hourglass-half"></i> Aging</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let po of paginatedPaymentData(); let i = index" [ngClass]="{ 'alt-row': i % 2 === 1 }">
+        <td>{{ po.VendorId }}</td>
+        <td>{{ po.InvoiceNumber }}</td>
+        <td>{{ po.InvDate }}</td>
+        <td>{{ po.DueDate }}</td>
+        <td>{{ po.BillAmount }}</td>
+        <td>{{ po.Currency }}</td>
+        <td>{{ po.Aging }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="back-container">
+  <button class="back-btn" (click)="goBack()">← Back</button>
+</div>
+
+<div class="pagination" *ngIf="totalPages > 1">
+  <button (click)="prevPage()" [disabled]="currentPage === 1">⟨ Prev</button>
+  <span>Page {{ currentPage }} of {{ totalPages }}</span>
+  <button (click)="nextPage()" [disabled]="currentPage === totalPages">Next ⟩</button>
+</div>
+
+   <div class="no-data" *ngIf="paymentData.length === 0 && !errorMessage">
+    No payment data available
+  </div>
+</div>
+

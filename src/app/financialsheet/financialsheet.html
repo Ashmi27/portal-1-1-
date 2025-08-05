@@ -1,0 +1,40 @@
+<!-- <p>financialsheet works!</p>
+
+
+<div class="financialsheet-container">
+  <h2>Financial Sheet</h2>
+  <div class="section-grid">
+    <div class="card" (click)="navigate('invoice')">
+      <h3>Invoice Details</h3>
+    </div>
+    <div class="card" (click)="navigate('payment-aging')">
+      <h3>Payments and Aging</h3>
+    </div>
+    <div class="card" (click)="navigate('cmdm')">
+      <h3>Credit/Debit Memo</h3>
+    </div>
+  </div>
+</div>
+<router-outlet /> -->
+
+<div class="financialsheet-container">
+  <h2 class="financialsheet-title">Financial Sheet</h2>
+  <p class="financialsheet-subtitle">Manage your invoices, payments, and memos</p>
+
+  <div class="section-grid">
+    <div class="card" (click)="navigate('invoice')">
+      <i class="fas fa-file-invoice-dollar icon"></i>
+      <h3>Invoice Details</h3>
+    </div>
+    <div class="card" (click)="navigate('payment-aging')">
+      <i class="fas fa-money-check-alt icon"></i>
+      <h3>Payments and Aging</h3>
+    </div>
+    <div class="card" (click)="navigate('cmdm')">
+      <i class="fas fa-receipt icon"></i>
+      <h3>Credit/Debit Memo</h3>
+    </div>
+  </div>
+
+  <router-outlet></router-outlet>
+</div>

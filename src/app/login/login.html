@@ -1,0 +1,45 @@
+
+<div class="login-wrapper">
+  <div class="login-box animated fadeIn">
+    <img src="assets/logo.png" alt="Company Logo" class="logo" />
+
+    <h2 class="login-heading">Vendor Login</h2>
+
+    <form (ngSubmit)="onLogin()" #loginForm="ngForm">
+      <div class="input-group">
+        <div class="icon-bg">
+          <i class="fa fa-user icon"></i>
+        </div>
+        <input
+          type="text"
+          name="userId"
+          [(ngModel)]="userId"
+          placeholder="User ID"
+          required
+        />
+      </div>
+
+      <div class="input-group">
+        <div class="icon-bg">
+          <i class="fa fa-lock icon"></i>
+        </div>
+        <input
+          type="password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="Password"
+          required
+        />
+      </div>
+
+      <div class="options-row">
+        <label class="remember"><input type="checkbox" /> Remember me</label>
+        <a href="#" class="forgot-link">Forgot Password?</a>
+      </div>
+
+      <button type="submit" [disabled]="!loginForm.form.valid">LOGIN</button>
+    </form>
+
+    <div *ngIf="errorMessage" class="error-msg">{{ errorMessage }}</div>
+  </div>
+</div>

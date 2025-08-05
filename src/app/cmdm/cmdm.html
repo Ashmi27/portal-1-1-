@@ -1,0 +1,117 @@
+<!-- <<div class="po-container">
+  <h2 class="main-heading">📊 CMDM Data</h2>
+
+  <label for="filterMemoType">Filter by Memo Type: </label>
+  <select id="filterMemoType" [(ngModel)]="selectedMemoType" (change)="filterData()">
+    <option value="">All</option>
+    <option *ngFor="let type of memoTypes" [value]="type">{{ type }}</option>
+  </select>
+
+  <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+
+  <table *ngIf="paginatedCMDMData().length > 0" class="po-table">
+    <thead>
+      <tr>
+        <th><i class="fas fa-id-badge"></i> Memo Number</th>
+        <th><i class="fas fa-file-invoice"></i> PO Number</th>
+        <th><i class="fas fa-calendar-day"></i> Invoice Billing Date</th>
+        <th><i class="fas fa-calendar-alt"></i> Invoice Posting Date</th>
+        <th><i class="fas fa-rupee-sign"></i> Amount</th>
+        <th><i class="fas fa-info-circle"></i> Memo Type</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of paginatedCMDMData(); let i = index" [class.alt-row]="i % 2 === 1">
+        <td>{{ item.MemoNumber }}</td>
+        <td>{{ item.PoNumber }}</td>
+        <td>{{ item.InvBillingDate }}</td>
+        <td>{{ item.InvPostingDate }}</td>
+        <td>{{ item.Amount }}</td>
+        <td>{{ item.MemoType }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="pagination" *ngIf="totalPages > 1">
+  <button (click)="prevPage()" [disabled]="currentPage === 1">⟨ Prev</button>
+  <span>Page {{ currentPage }} of {{ totalPages }}</span>
+  <button (click)="nextPage()" [disabled]="currentPage === totalPages">Next ⟩</button>
+</div>
+
+
+<div class="back-container">
+  <button class="back-btn" (click)="goBack()">← Back</button>
+</div> -->
+
+<div class="po-container">
+  <h2 class="main-heading">📊 CMDM Data</h2>
+
+  <!-- Search input -->
+  <div class="filter-section">
+    <label for="searchTerm">Search: </label>
+    <input 
+      id="searchTerm" 
+      type="text" 
+      [(ngModel)]="searchTerm" 
+      (input)="onSearchChange()" 
+      placeholder="Search in all fields..."
+    >
+  </div>
+
+  <!-- Memo type filter -->
+  <div class="filter-section">
+    <label for="filterMemoType">Filter by Memo Type: </label>
+    <select id="filterMemoType" [(ngModel)]="selectedMemoType" (change)="filterData()">
+      <option value="">All</option>
+      <option *ngFor="let type of memoTypes" [value]="type">{{ type }}</option>
+    </select>
+  </div>
+
+  <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+
+  <!-- Show results count -->
+  <div class="results-info" *ngIf="!errorMessage">
+    <p>Showing {{ filteredData.length }} of {{ cmdmData.length }} records</p>
+  </div>
+
+  <table *ngIf="paginatedCMDMData().length > 0" class="po-table">
+    <thead>
+      <tr>
+        <th><i class="fas fa-id-badge"></i> Memo Number</th>
+        <th><i class="fas fa-file-invoice"></i> PO Number</th>
+        <th><i class="fas fa-calendar-day"></i> Invoice Billing Date</th>
+        <th><i class="fas fa-calendar-alt"></i> Invoice Posting Date</th>
+        <th><i class="fas fa-rupee-sign"></i> Amount</th>
+        <th><i class="fas fa-info-circle"></i> Memo Type</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of paginatedCMDMData(); let i = index" [class.alt-row]="i % 2 === 1">
+        <td>{{ item.MemoNumber }}</td>
+        <td>{{ item.PoNumber }}</td>
+        <td>{{ item.InvBillingDate }}</td>
+        <td>{{ item.InvPostingDate }}</td>
+        <td>{{ item.Amount }}</td>
+        <td>{{ item.MemoType }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- No results message -->
+  <div *ngIf="!errorMessage && paginatedCMDMData().length === 0" class="no-results">
+    <p>No records found matching your criteria.</p>
+  </div>
+</div>
+
+<!-- Pagination -->
+<div class="pagination" *ngIf="totalPages > 1">
+  <button (click)="prevPage()" [disabled]="currentPage === 1">⟨ Prev</button>
+  <span>Page {{ currentPage }} of {{ totalPages }}</span>
+  <button (click)="nextPage()" [disabled]="currentPage === totalPages">Next ⟩</button>
+</div>
+
+<!-- Back Button -->
+<div class="back-container">
+  <button class="back-btn" (click)="goBack()">← Back</button>
+</div>

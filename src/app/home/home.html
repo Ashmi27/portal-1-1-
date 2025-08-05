@@ -1,0 +1,40 @@
+<div class="main-container">
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Vendor Portal</h2>
+    <nav>
+      <button class="nav-btn" (click)="navigateTo('profile')">
+        <i class="fas fa-user-circle"></i> Profile View
+      </button>
+      <button class="nav-btn" (click)="navigateTo('dashboard')">
+        <i class="fas fa-chart-line"></i> Dashboard
+      </button>
+      <button class="nav-btn" (click)="navigateTo('financialsheet')">
+        <i class="fas fa-file-invoice-dollar"></i> Financial Sheet
+      </button>
+    </nav>
+    <div class="logout-container">
+      <button class="logout-btn" (click)="logout()">
+        <i class="fas fa-sign-out-alt"></i> Logout
+      </button>
+    </div>
+  </div>
+
+  <!-- Content Area -->
+  <div class="content-area">
+    <div class="topbar">
+      <input type="text" placeholder="Search..." />
+      <div class="icons">
+        <i class="fas fa-bell"></i>
+        <i class="fas fa-user" (click)="goToProfile()"></i>
+      </div>
+    </div>
+
+    <!-- Welcome Section -->
+    <div class="welcome">
+      <h1>Welcome back, Vendor!</h1>
+      <p>Your personalized dashboard to manage quotations, orders, and finances easily.</p>
+    </div>
+    <router-outlet></router-outlet>
+  </div>
+</div>

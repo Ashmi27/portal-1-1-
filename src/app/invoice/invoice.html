@@ -1,0 +1,94 @@
+<!-- <div class="po-container">
+  <h2 class="main-heading">💰 Invoice Details</h2>
+
+  <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+
+  <table *ngIf="invoiceData.length > 0" class="po-table">
+    <thead>
+      <tr>
+        <th><i class="fas fa-file-invoice"></i> Invoice Number</th>
+        <th><i class="fas fa-file-invoice"></i> PO Number</th>
+        <th><i class="fas fa-calendar-day"></i> Invoice Date</th>
+        <th><i class="fas fa-rupee-sign"></i> Bill Amount</th>
+        <th><i class="fas fa-coins"></i> Currency</th>
+        <th><i class="fas fa-calendar-times"></i> Payment Date</th>
+        <th><i class="fas fa-money-check-alt"></i> Payment Status</th>
+        <th><i class="fas fa-file-pdf"></i> Invoice PDF</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let po of invoiceData; let i = index" [ngClass]="{ 'alt-row': i % 2 === 1 }">
+        <td>{{ po.InvoiceNumber }}</td>
+        <td>{{ po.PoNumber }}</td>
+        <td>{{ po.InvDate }}</td>
+        <td>{{ po.Amount }}</td>
+        <td>{{ po.Currency }}</td>
+        <td>{{ po.PaymentDate }}</td>
+        <td>{{ po.PaymentStatus }}</td>
+        <td>
+          <button class="download-btn" (click)="downloadPDF(po.InvoiceNumber)">
+            <i class="fas fa-download"></i> Download
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div> -->
+
+
+<div class="po-container">
+  <h2 class="main-heading">💰 Invoice Details</h2>
+
+  <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+
+  <table *ngIf="paginatedInvoiceData().length > 0" class="po-table">
+    <thead>
+      <tr>
+        <th><i class="fas fa-file-invoice"></i> Invoice Number</th>
+        <th><i class="fas fa-file-invoice"></i> PO Number</th>
+        <th><i class="fas fa-calendar-day"></i> Invoice Date</th>
+        <th><i class="fas fa-rupee-sign"></i> Bill Amount</th>
+        <th><i class="fas fa-coins"></i> Currency</th>
+        <th><i class="fas fa-calendar-times"></i> Payment Date</th>
+        <th><i class="fas fa-money-check-alt"></i> Payment Status</th>
+        <th><i class="fas fa-file-pdf"></i> Invoice PDF</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let po of paginatedInvoiceData(); let i = index" [ngClass]="{ 'alt-row': i % 2 === 1 }">
+        <td>{{ po.InvoiceNumber }}</td>
+        <td>{{ po.PoNumber }}</td>
+        <td>{{ po.InvDate }}</td>
+        <td>{{ po.Amount }}</td>
+        <td>{{ po.Currency }}</td>
+        <td>{{ po.PaymentDate }}</td>
+        <td>{{ po.PaymentStatus }}</td>
+        <!-- <td>
+          <button class="download-btn" (click)="downloadPDF(po.VendorId, po.InvoiceNumber)">
+            <i class="fas fa-download"></i> Download
+          </button>
+        </td> -->
+        <td>
+        <button (click)="downloadInvoice(po.InvoiceNumber)">
+          Download PDF
+        </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="back-container">
+  <button class="back-btn" (click)="goBack()">← Back</button>
+</div>
+
+<div class="pagination" *ngIf="totalPages > 1">
+  <button (click)="prevPage()" [disabled]="currentPage === 1">⟨ Prev</button>
+  <span>Page {{ currentPage }} of {{ totalPages }}</span>
+  <button (click)="nextPage()" [disabled]="currentPage === totalPages">Next ⟩</button>
+</div>
+
+   <div class="no-data" *ngIf="invoiceData.length === 0 && !errorMessage">
+    No Invoice data available
+  </div>
+
+</div>
+

@@ -1,0 +1,45 @@
+<div class="po-container">
+  <h2 class="main-heading">📄 Purchase Orders</h2>
+
+  <div class="search-container">
+    <input type="text" placeholder="Search PO..." [(ngModel)]="searchTerm" />
+    <span class="search-icon">🔍</span>
+  </div>
+
+  <table class="po-table">
+    <thead>
+      <tr>
+        <th><i class="fas fa-file-invoice"></i> PO Number</th>
+        <th><i class="fas fa-user-tag"></i> Vendor Name</th>
+        <th><i class="fas fa-barcode"></i> Product ID</th>
+        <th><i class="fas fa-align-left"></i> Description</th>
+        <th><i class="fas fa-sort-amount-up"></i> Quantity</th>
+        <th><i class="fas fa-map-marker-alt"></i> Location</th>
+        <th><i class="fas fa-calendar-alt"></i> Created On</th>
+        <th><i class="fas fa-user-edit"></i> Created By</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let po of paginatedPOData(); let i = index" [class.alt-row]="i % 2 === 1">
+        <td>{{ po.PoNumber }}</td>
+        <td>{{ po.VendorName }}</td>
+        <td>{{ po.ProductId }}</td>
+        <td>{{ po.ProDescription }}</td>
+        <td>{{ po.Quantity }}</td>
+        <td>{{ po.Location }}</td>
+        <td>{{ po.PoCreatedOn }}</td>
+        <td>{{ po.PoCreatedBy }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="pagination">
+    <button (click)="prevPage()" [disabled]="currentPage === 1">⟨ Prev</button>
+    <span>Page {{ currentPage }} of {{ totalPages }}</span>
+    <button (click)="nextPage()" [disabled]="currentPage === totalPages">Next ⟩</button>
+  </div>
+
+    <div class="back-container">
+  <button class="back-btn" (click)="goBack()">← Back</button>
+</div>
+</div>

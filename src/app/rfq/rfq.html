@@ -1,0 +1,147 @@
+<!-- <div class="rfq-container">
+  <h2>Request for Quotation</h2>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="rfqData" class="rfq-card">
+    <p><strong>RFQ Number:</strong> {{ rfqData.RfqNumber }}</p>
+    <p><strong>Vendor ID:</strong> {{ rfqData.VendorId }}</p>
+    <p><strong>Vendor Name:</strong> {{ rfqData.VendorName }}</p>
+    <p><strong>Product ID:</strong> {{ rfqData.ProductId }}</p>
+    <p><strong>Description:</strong> {{ rfqData.ProDescription }}</p>
+    <p><strong>Quantity:</strong> {{ rfqData.Quantity }}</p>
+    <p><strong>Location:</strong> {{ rfqData.Location }}</p>
+    <p><strong>Created On:</strong> {{ rfqData.CreatedOn | date:'mediumDate' }}</p>
+    <p><strong>Created By:</strong> {{ rfqData.CreatedBy }}</p>
+    <p><strong>Delivery Date:</strong> {{ rfqData.DeliveryDate | date:'mediumDate' }}</p>
+  </div>
+</div> -->
+
+<!-- <div class="rfq-container">
+  <h2>Request for Quotation</h2>
+
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+  <table *ngIf="rfqData" class="rfq-table">
+    <tr>
+      <th>RFQ Number</th>
+      <td>{{ rfqData.RfqNumber }}</td>
+    </tr>
+    <tr>
+      <th>Vendor ID</th>
+      <td>{{ rfqData.VendorId }}</td>
+    </tr>
+    <tr>
+      <th>Vendor Name</th>
+      <td>{{ rfqData.VendorName }}</td>
+    </tr>
+    <tr>
+      <th>Product ID</th>
+      <td>{{ rfqData.ProductId }}</td>
+    </tr>
+    <tr>
+      <th>Description</th>
+      <td>{{ rfqData.ProDescription }}</td>
+    </tr>
+    <tr>
+      <th>Quantity</th>
+      <td>{{ rfqData.Quantity }}</td>
+    </tr>
+    <tr>
+      <th>Location</th>
+      <td>{{ rfqData.Location }}</td>
+    </tr>
+    <tr>
+      <th>Created On</th>
+      <td>{{ rfqData.CreatedOn }}</td>
+    </tr>
+    <tr>
+      <th>Created By</th>
+      <td>{{ rfqData.CreatedBy }}</td>
+    </tr>
+    <tr>
+      <th>Delivery Date</th>
+      <td>{{ rfqData.DeliveryDate }}</td>
+    </tr>
+  </table>
+</div> -->
+
+<!-- <h2>Request for Quotation</h2>
+
+<div *ngIf="errorMessage" class="error">
+  {{ errorMessage }}
+</div>
+
+<div *ngIf="!errorMessage && rfqData.length === 0">
+  No RFQ data available.
+</div>
+
+<table *ngIf="rfqData.length > 0">
+  <thead>
+    <tr>
+      <th>RFQ Number</th>
+      <th>Vendor Name</th>
+      <th>Product</th>
+      <th>Description</th>
+      <th>Quantity</th>
+      <th>Location</th>
+      <th>Created On</th>
+      <th>Delivery Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let item of rfqData">
+      <td>{{ item.RfqNumber }}</td>
+      <td>{{ item.VendorName }}</td>
+      <td>{{ item.ProductId }}</td>
+      <td>{{ item.ProDescription }}</td>
+      <td>{{ item.Quantity }}</td>
+      <td>{{ item.Location }}</td>
+      <td>{{ item.CreatedOn | date:'dd-MM-yyyy' }}</td>
+      <td>{{ item.DeliveryDate | date:'dd-MM-yyyy' }}</td>
+    </tr>
+  </tbody>
+</table>
+ -->
+
+ <h2>Request for Quotation</h2>
+
+<!-- Error Message -->
+<div *ngIf="errorMessage" class="error">
+  {{ errorMessage }}
+</div>
+
+<!-- No Data Available -->
+<div *ngIf="!errorMessage && rfqData.length === 0">
+  No RFQ data available.
+</div>
+
+<!-- RFQ Table -->
+<table *ngIf="rfqData.length > 0" class="rfq-table">
+  <thead>
+    <tr>
+      <th>RFQ Number</th>
+      <th>Vendor Name</th>
+      <th>Product</th>
+      <th>Description</th>
+      <th>Quantity</th>
+      <th>Location</th>
+      <th>Created On</th>
+      <th>Delivery Date</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let item of rfqData">
+      <td>{{ item.RfqNumber }}</td>
+      <td>{{ item.VendorName }}</td>
+      <td>{{ item.ProductId }}</td>
+      <td>{{ item.ProDescription }}</td>
+      <td>{{ item.Quantity }}</td>
+      <td>{{ item.Location }}</td>
+      <td>{{ item.CreatedOn }}</td>
+      <td>{{ item.DeliveryDate }}</td>
+    </tr>
+  </tbody>
+</table>
